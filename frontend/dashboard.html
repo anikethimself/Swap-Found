@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SwapFound Dashboard – Browse, post, and manage lost, found, and exchange items on campus.">
+    <title>Dashboard | SwapFound</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <!-- ===== TOP NAVBAR ===== -->
+    <nav class="dash-topbar" id="nav-bar">
+        <div class="dash-topbar-inner">
+            <!-- Logo -->
+            <a href="index.html" class="logo">
+                <img src="asset/logo.png" class="logo-icon" alt="SwapFound logo" />
+                <span class="logo-text">SwapFound</span>
+            </a>
+
+            <!-- Search -->
+            <div class="topbar-search">
+                <svg class="topbar-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search lost wallets, textbooks…">
+            </div>
+
+            <!-- Right controls -->
+            <div class="topbar-right">
+                <button class="topbar-icon-btn" id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="toggle-icon">🌙</span>
+                </button>
+                <button class="topbar-icon-btn notif-btn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <div class="topbar-avatar" id="topbar-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE LAYOUT: SIDEBAR + MAIN ===== -->
+    <div class="dash-layout">
+
+        <!-- ===== LEFT SIDEBAR ===== -->
+        <aside class="dash-sidebar" id="dash-sidebar">
+            <!-- User Profile -->
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="sidebar-user-info">
+                    <span class="sidebar-name" id="user-status">Guest</span>
+                    <span class="sidebar-role">Student</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <button class="sidebar-link filter-tab active" data-category="all">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    Dashboard
+                </button>
+                <button class="sidebar-link filter-tab" data-category="lost">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    Lost Items
+                </button>
+                <button class="sidebar-link filter-tab" data-category="found">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                        <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    </svg>
+                    Found Items
+                </button>
+                <button class="sidebar-link filter-tab" data-category="exchange">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9"></polyline>
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                        <polyline points="7 23 3 19 7 15"></polyline>
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                    Exchange
+                </button>
+                <button class="sidebar-link sidebar-link-listings" id="my-listings-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                    My Listings
+                </button>
+            </nav>
+
+            <!-- Post New Item CTA -->
+            <button class="sidebar-post-btn" id="open-post-modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Post New Item
+            </button>
+
+            <!-- Logout -->
+            <button class="sidebar-logout" id="logout-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+                Logout
+            </button>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="dash-main">
+
+            <!-- Hero Banner -->
+            <section class="dash-hero" id="dash-hero">
+                <div class="dash-hero-overlay"></div>
+                <div class="dash-hero-content">
+                    <h1 id="dashboard-title">Find what you've lost.<br>Sell what you don't.</h1>
+                    <p id="dashboard-subtitle">The central hub for all campus belongings, exchanges, and community
+                        trust.</p>
+                    <div class="hero-actions">
+                        <button class="hero-btn hero-btn-lost" data-action="lost">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Report Lost
+                        </button>
+                        <button class="hero-btn hero-btn-outline" data-action="found">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                            Post Found
+                        </button>
+                        <button class="hero-btn hero-btn-outline" data-action="exchange">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="17 1 21 5 17 9"></polyline>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                                <polyline points="7 23 3 19 7 15"></polyline>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                            </svg>
+                            Browse Exchange
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feed Section -->
+            <section class="dash-feed" id="dash-feed">
+                <div class="feed-header">
+                    <div class="feed-header-text">
+                        <h2 class="feed-title" id="feed-section-title">All Items</h2>
+                        <p class="feed-subtitle">Browse the campus item feed</p>
+                    </div>
+                    <div class="feed-header-right">
+                        <span class="feed-count"><span id="item-count">0</span> items</span>
+                    </div>
+                </div>
+
+                <p class="feed-state" id="feed-state">Loading items…</p>
+                <div class="item-grid" id="item-grid"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== POST ITEM MODAL ===== -->
+    <div class="modal-overlay" id="post-modal">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-panel">
+            <div class="modal-header">
+                <h2 id="form-title">Create a new post</h2>
+                <button class="modal-close" id="close-post-modal" aria-label="Close modal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <p class="form-message" id="form-message"></p>
+
+            <form id="item-form" autocomplete="off">
+                <input type="hidden" id="item-id">
+
+                <div class="modal-field">
+                    <label for="item-title">Title</label>
+                    <input type="text" id="item-title" placeholder="e.g. Blue scientific calculator" required>
+                </div>
+
+                <div class="modal-row">
+                    <div class="modal-field">
+                        <label for="item-category">Category</label>
+                        <select id="item-category" required>
+                            <option value="lost">Lost</option>
+                            <option value="found">Found</option>
+                            <option value="exchange">Exchange</option>
+                        </select>
+                    </div>
+                    <div class="modal-field">
+                        <label for="item-date">Date</label>
+                        <input type="date" id="item-date" required>
+                    </div>
+                </div>
+
+                <div class="modal-field">
+                    <label for="item-phone">Phone Number <span class="label-optional">(optional)</span></label>
+                    <input type="tel" id="item-phone" placeholder="e.g. 9876543210">
+                </div>
+
+                <div class="modal-field">
+                    <label for="item-image">Upload Image <span class="label-optional">(optional)</span></label>
+                    <div class="file-upload-wrapper" id="file-upload-wrapper">
+                        <input type="file" id="item-image" accept="image/*" class="file-input">
+                        <div class="file-upload-box" id="file-upload-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                <polyline points="21 15 16 10 5 21"></polyline>
+                            </svg>
+                            <span>Click to upload or drag & drop</span>
+                            <small>PNG, JPG, WEBP up to 5MB</small>
+                        </div>
+                        <div class="file-preview hidden" id="file-preview">
+                            <img id="preview-img" alt="Preview">
+                            <button type="button" class="remove-preview" id="remove-preview" aria-label="Remove image">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-field">
+                    <label for="item-description">Description</label>
+                    <textarea id="item-description" rows="4" placeholder="Describe the item, where it was last seen…"
+                        required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="primary-btn" id="submit-item-btn">Post Item</button>
+                    <button type="button" class="secondary-btn hidden" id="cancel-edit-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== ITEM DETAIL MODAL ===== -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-backdrop" id="detail-modal-backdrop"></div>
+        <div class="modal-panel detail-modal-panel">
+            <button class="modal-close" id="close-detail-modal" aria-label="Close detail modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="detail-modal-image">
+                <img id="detail-img" src="" alt="Item image">
+                <span class="item-badge" id="detail-badge"></span>
+            </div>
+            <div class="detail-modal-body">
+                <h2 id="detail-title"></h2>
+                <div class="detail-meta">
+                    <div class="detail-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        <span id="detail-date"></span>
+                    </div>
+                    <div class="detail-meta-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span id="detail-owner"></span>
+                    </div>
+                </div>
+                <div class="detail-description">
+                    <h4>Description</h4>
+                    <p id="detail-description"></p>
+                </div>
+                <div class="detail-contact">
+                    <h4>Contact</h4>
+                    <p id="detail-email"></p>
+                    <p id="detail-phone" class="detail-phone"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MOBILE SIDEBAR TOGGLE ===== -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        /* ---- Modal open / close ---- */
+        const postModal = document.getElementById('post-modal');
+        const openBtn = document.getElementById('open-post-modal');
+        const closeBtn = document.getElementById('close-post-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+
+        function openModal(category) {
+            postModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            if (category) {
+                document.getElementById('item-category').value = category;
+            }
+        }
+        function closeModal() {
+            postModal.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        openBtn.addEventListener('click', () => openModal());
+        closeBtn.addEventListener('click', closeModal);
+        backdrop.addEventListener('click', closeModal);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+        /* ---- Hero action buttons ---- */
+        document.querySelectorAll('[data-action]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const action = btn.dataset.action;
+                if (action === 'exchange') {
+                    /* filter to exchange */
+                    const exchangeTab = document.querySelector('.filter-tab[data-category="exchange"]');
+                    if (exchangeTab) exchangeTab.click();
+                    document.getElementById('dash-feed').scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    openModal(action);
+                }
+            });
+        });
+
+        /* ---- Feed section title sync with active filter ---- */
+        const feedSectionTitle = document.getElementById('feed-section-title');
+        const categoryTitles = { all: 'All Items', lost: 'Lost Items', found: 'Found Items', exchange: 'Campus Exchange' };
+        document.querySelectorAll('.filter-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                if (feedSectionTitle) feedSectionTitle.textContent = categoryTitles[tab.dataset.category] || 'All Items';
+            });
+        });
+
+        /* ---- Mobile sidebar toggle ---- */
+        const sidebar = document.getElementById('dash-sidebar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-open');
+        });
+        /* Close sidebar when a link is clicked (mobile) */
+        document.querySelectorAll('.sidebar-link').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 960) sidebar.classList.remove('sidebar-open');
+            });
+        });
+
+        /* ---- My Listings (filter to user posts) ---- */
+        document.getElementById('my-listings-btn').addEventListener('click', () => {
+            const allTab = document.querySelector('.filter-tab[data-category="all"]');
+            if (allTab) allTab.click();
+            /* visual highlight */
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            document.getElementById('my-listings-btn').classList.add('active');
+            if (feedSectionTitle) feedSectionTitle.textContent = 'My Listings';
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SwapFound - Academic Exchange and Lost Property Hub for Campus Communities">
+    <title>SwapFound</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="nav-bar" id="nav-bar">
+        <div class="nav" id="nav">
+            <a href="#" class="logo">
+                <img src="asset/logo.png" class="logo-icon" alt="SwapFound logo" />
+                <span class="logo-text">SwapFound</span>
+            </a>
+            <ul class="nav-links">
+                <li id="nav-login"><a href="login.html">Login</a></li>
+                <li id="nav-signup"><a href="signup.html">Signup</a></li>
+                <li id="nav-dashboard"><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#About">About</a></li>
+                <li><a href="#Feature">Feature</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                <span class="toggle-icon">🌙</span>
+            </button>
+            <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Open mobile menu">
+                <span>☰</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <section class="hero-section" id="hero-section">
+        <div class="hero-bg" id="hero-bg">
+            <div class="gradient-orb orb1"></div>
+            <div class="gradient-orb orb2"></div>
+            <div class="gradient-orb orb3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-left">
+                <span class="hero-badge">Campus Exchange & Recovery Hub</span>
+                <h1 class="heading" id="heading">Academic Exchange and Lost Property Hub for Campus Communities</h1>
+                <p class="subheading" id="subheading">SwapFound helps students exchange academic resources like
+                    books, notes, calculators, and lab materials while also making it easier to report, track, and
+                    recover lost items through a secure and trusted platform.</p>
+                <div class="hero-buttons">
+                    <button class="exchange-btn" data-dashboard-category="exchange">Exchange Item?</button>
+                    <button class="lost-btn" data-dashboard-category="lost">Lost Item?</button>
+                    <button class="found-btn" data-dashboard-category="found">Found Item?</button>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="floating-card card-exchange">
+                    <div class="floating-icon">
+                        <img src="asset/exhange.png" alt="Exchange">
+                    </div>
+                    <div class="floating-text">
+                        <h4>Exchange/Buy Item</h4>
+                        <p>Swap books, notes & lab gear</p>
+                    </div>
+                </div>
+                <div class="floating-card card-found">
+                    <div class="floating-icon">
+                        <img src="asset/found.png" alt="Found">
+                    </div>
+                    <div class="floating-text">
+                        <h4>Found Item</h4>
+                        <p>Report items you've found</p>
+                    </div>
+                </div>
+                <div class="floating-card card-lost">
+                    <div class="floating-icon">
+                        <img src="asset/lost.png" alt="Lost">
+                    </div>
+                    <div class="floating-text">
+                        <h4>Lost Item</h4>
+                        <p>Track & recover your belongings</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="About" id="About">
+        <div class="about-container">
+            <div class="about-1">
+                <img src="asset/lost-item.png" alt="Exchange item illustration">
+                <h3>Exchange/Buy Item</h3>
+                <p>Swap books, notes & lab gear</p>
+            </div>
+            <div class="about-2">
+                <img src="asset/found-item.png" alt="Found item illustration">
+                <h3>Found Item</h3>
+                <p>Report items you've found</p>
+            </div>
+            <div class="about-3">
+                <img src="asset/exchange-item.png" alt="Lost item illustration">
+                <h3>Lost Item</h3>
+                <p>Track & recover your belongings</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="Feature" id="Feature">
+        <div class="feature-header">
+            <span class="feature-badge">Why SwapFound?</span>
+            <h2 class="feature-title">Features that make campus life easier</h2>
+            <p class="feature-subtitle">Everything you need to exchange resources and recover lost items in one
+                secure platform built for students.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon icon-match">Search</div>
+                <h3>Smart Matching</h3>
+                <p>Find relevant lost, found, and exchange posts quickly with category filters and keyword search.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-verify">Safe</div>
+                <h3>Verified Users</h3>
+                <p>Every post is attached to an owner profile so campus exchanges stay accountable and easy to follow.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon icon-chat">Fast</div>
+                <h3>Quick Updates</h3>
+                <p>Users can create, edit, and remove their own posts without waiting on an admin panel.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer" id="site-footer">
+        <div class="footer-container">
+            <div class="footer-col footer-brand">
+                <a href="#" class="footer-logo">
+                    <img src="asset/logo.png" class="footer-logo-icon" alt="SwapFound logo" />
+                    <span class="footer-logo-text">SwapFound</span>
+                </a>
+                <p class="footer-tagline">Academic Exchange and Lost Property Hub for Campus Communities. Connecting
+                    students and recovering belongings.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Twitter">X</a>
+                    <a href="#" class="social-link" aria-label="Instagram">IG</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    <a href="#" class="social-link" aria-label="GitHub">GH</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hero-section">Home</a></li>
+                    <li><a href="#About">About</a></li>
+                    <li><a href="#Feature">Features</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="dashboard.html">Item Feed</a></li>
+                    <li><a href="signup.html">Create Account</a></li>
+                    <li><a href="login.html">Member Login</a></li>
+                    <li><a href="#Feature">Why SwapFound</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Group No. 11</h4>
+                <ul>
+                    <li>Adnan Bagwan A-11</li>
+                    <li>Sarthak Chumbalkar A-32</li>
+                    <li>Aniket Kambale B-11</li>
+                    <li>Aniket Londhe B-32</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SwapFound. All rights reserved.</p>
+            <p>Project by Group No. 11</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
